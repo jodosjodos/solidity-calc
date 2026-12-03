@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 
-contract Addition {
+contract Adder {
     uint256 public result;
 
     // Function to add two numbers

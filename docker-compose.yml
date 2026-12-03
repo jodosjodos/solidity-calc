@@ -1,0 +1,15 @@
+services:
+  ganache:
+    image: trufflesuite/ganache:v7.9.2
+    command: --server.port 7545
+
+  test:
+    image: node:18
+    # shares ganache's network so truffle-config's 127.0.0.1:7545 works unchanged
+    network_mode: service:ganache
+    depends_on:
+      - ganache
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: npx --yes truffle@5.11.5 test
